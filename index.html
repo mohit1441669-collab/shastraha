@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shastra — Complete Ancient Indian Texts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Noto+Serif+Devanagari:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0C0603;--warm:#160A04;--gold:#C9922A;--goldL:#E8B84B;--sf:#E8721A;--cr:#F5EDD6;--mt:#8B6E52;--bd:rgba(201,146,42,0.14);}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--ink);color:var(--cr);font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");pointer-events:none;z-index:9999;opacity:0.5;}
+.deva{font-family:'Noto Serif Devanagari',serif;}
+::-webkit-scrollbar{width:3px;height:3px;}
+::-webkit-scrollbar-thumb{background:rgba(201,146,42,0.22);}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes rotateSlow{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0.85rem 2rem;background:rgba(12,6,3,0.97);border-bottom:1px solid var(--bd);backdrop-filter:blur(10px);}
+.logo{font-size:1.3rem;font-weight:600;color:var(--goldL);letter-spacing:0.2em;text-transform:uppercase;cursor:pointer;line-height:1.2;}
+.logo small{display:block;font-size:0.45rem;letter-spacing:0.45em;color:var(--mt);font-weight:300;font-style:italic;}
+.hero{position:relative;min-height:90vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5rem 2rem;overflow:hidden;}
+.hero-glow{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:650px;height:650px;border-radius:50%;background:radial-gradient(ellipse,rgba(201,146,42,0.07) 0%,transparent 65%);pointer-events:none;}
+.hero-ring{position:absolute;top:50%;left:50%;width:520px;height:520px;border-radius:50%;border:1px solid rgba(201,146,42,0.05);animation:rotateSlow 80s linear infinite;}
+.hero-title{font-size:clamp(3rem,9vw,7.5rem);font-weight:300;line-height:0.88;margin-bottom:1.3rem;}
+.hero-title em{display:block;font-style:italic;color:var(--goldL);}
+.quote{padding:3.5rem 2rem;text-align:center;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);background:rgba(201,146,42,0.02);}
+.quote-text{font-size:clamp(1.3rem,2.5vw,2rem);font-weight:300;font-style:italic;max-width:640px;margin:0 auto 0.9rem;line-height:1.5;}
+.quote-src{font-size:0.68rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);}
+.library{padding:3rem 2rem;background:var(--warm);}
+.filters{display:flex;flex-wrap:wrap;border:1px solid var(--bd);width:fit-content;margin-bottom:2rem;}
+.fb{padding:0.45rem 1rem;font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--mt);background:transparent;border:none;border-right:1px solid var(--bd);cursor:pointer;font-family:'Cormorant Garamond',serif;transition:all 0.2s;}
+.fb:last-child{border-right:none;}
+.fb.on{background:rgba(201,146,42,0.15);color:var(--goldL);}
+.fb:hover:not(.on){color:var(--cr);}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:8px;}
+.card{background:#1A0C06;padding:1.5rem;cursor:pointer;border-left:3px solid transparent;transition:all 0.2s;position:relative;border-radius:2px;}
+.card:hover{background:rgba(201,146,42,0.05);}
+.c-total{position:absolute;top:1rem;right:1rem;font-size:1.5rem;color:rgba(201,146,42,0.07);font-weight:300;line-height:1;}
+.c-tag{font-size:0.56rem;letter-spacing:0.35em;text-transform:uppercase;margin-bottom:0.3rem;}
+.c-name{font-size:1.5rem;font-weight:600;color:var(--cr);line-height:1.1;margin-bottom:0.2rem;}
+.c-dev{font-size:0.82rem;color:var(--gold);margin-bottom:0.7rem;}
+.c-desc{font-size:0.83rem;color:var(--mt);line-height:1.8;margin-bottom:0.8rem;}
+.c-meta{font-size:0.6rem;color:rgba(139,110,82,0.5);letter-spacing:0.12em;text-transform:uppercase;margin-bottom:0.9rem;}
+.c-meta strong{color:rgba(201,146,42,0.5);font-weight:500;}
+.c-btn{display:inline-flex;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(201,146,42,0.3);padding:0.35rem 0.9rem;}
+footer{padding:1.5rem 2rem;border-top:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-size:0.65rem;color:rgba(139,110,82,0.35);}
+
+/* READER */
+.reader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;background:var(--ink);transform:translateX(100%);transition:transform 0.45s cubic-bezier(0.16,1,0.3,1);}
+.reader.open{transform:translateX(0);}
+.rdr-top{display:flex;align-items:center;justify-content:space-between;padding:0.75rem 1.6rem;border-bottom:1px solid var(--bd);background:rgba(12,6,3,0.98);flex-shrink:0;gap:1rem;flex-wrap:wrap;}
+.back-btn{color:var(--mt);cursor:pointer;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;background:none;border:none;font-family:'Cormorant Garamond',serif;transition:color 0.2s;}
+.back-btn:hover{color:var(--goldL);}
+.lang-bar{display:flex;border-bottom:1px solid var(--bd);flex-shrink:0;background:rgba(12,6,3,0.7);}
+.lb{padding:0.55rem 1.4rem;font-size:0.65rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--mt);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;font-family:'Cormorant Garamond',serif;margin-bottom:-1px;transition:all 0.2s;}
+.lb.on{color:var(--goldL);border-bottom-color:var(--sf);}
+.lb:hover:not(.on){color:var(--cr);}
+.rdr-body{display:flex;flex:1;overflow:hidden;}
+.sidebar{width:260px;flex-shrink:0;border-right:1px solid var(--bd);overflow-y:auto;background:rgba(12,6,3,0.3);}
+.jump-wrap{padding:0.65rem 1.3rem;border-bottom:1px solid rgba(201,146,42,0.07);}
+.jump-row{display:flex;margin-top:4px;}
+.jump-in{flex:1;background:rgba(201,146,42,0.06);border:1px solid rgba(201,146,42,0.15);border-right:none;color:var(--cr);font-size:0.85rem;padding:0.3rem 0.6rem;outline:none;font-family:'Cormorant Garamond',serif;}
+.jump-go{padding:0.3rem 0.75rem;background:rgba(201,146,42,0.15);border:1px solid rgba(201,146,42,0.15);color:var(--gold);font-size:0.68rem;cursor:pointer;font-family:'Cormorant Garamond',serif;}
+.jump-go:hover{background:rgba(201,146,42,0.28);}
+.ch-head{padding:0.62rem 1.3rem;background:rgba(201,146,42,0.04);border-bottom:1px solid rgba(201,146,42,0.06);font-size:0.6rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--sf);cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
+.ch-head:hover{background:rgba(201,146,42,0.08);}
+.vi{display:flex;align-items:center;gap:0.6rem;padding:0.55rem 1.3rem;cursor:pointer;border-bottom:1px solid rgba(201,146,42,0.04);border-left:2px solid transparent;transition:background 0.15s;}
+.vi:hover{background:rgba(201,146,42,0.05);}
+.vi.on{background:rgba(201,146,42,0.1);border-left-color:var(--sf);}
+.vi.on .vl{color:var(--cr);}
+.vn2{font-size:0.9rem;color:rgba(201,146,42,0.3);min-width:1.8rem;}
+.vl{font-size:0.7rem;color:var(--mt);}
+.main{flex:1;overflow-y:auto;padding:2rem 2.5rem;}
+.overview{margin-bottom:2rem;padding:1.5rem;border:1px solid var(--bd);background:rgba(201,146,42,0.03);}
+.ov-facts{display:flex;gap:2rem;flex-wrap:wrap;margin-top:1rem;padding-top:1rem;border-top:1px solid var(--bd);}
+.fl{font-size:0.52rem;letter-spacing:0.28em;text-transform:uppercase;color:rgba(201,146,42,0.4);display:block;margin-bottom:3px;}
+.fv{font-size:0.86rem;color:var(--cr);}
+.v-loading{text-align:center;padding:4rem 1rem;}
+.spinner{width:34px;height:34px;border:1px solid rgba(201,146,42,0.2);border-top-color:var(--gold);border-radius:50%;margin:0 auto 1rem;animation:spin 0.8s linear infinite;}
+.v-error{padding:1.5rem;border:1px solid rgba(220,60,60,0.3);background:rgba(220,60,60,0.05);margin-bottom:1.5rem;border-radius:2px;}
+.v-error-t{font-size:0.6rem;letter-spacing:0.25em;text-transform:uppercase;color:#c55;margin-bottom:0.5rem;}
+.v-error-m{font-size:0.9rem;color:#e88;margin-bottom:0.9rem;word-break:break-word;line-height:1.6;}
+.retry-btn{padding:0.4rem 1rem;border:1px solid rgba(201,146,42,0.35);background:transparent;color:var(--goldL);cursor:pointer;font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;font-family:'Cormorant Garamond',serif;}
+.vb{animation:fadeUp 0.5s ease both;}
+.v-hd{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.8rem;}
+.v-nb{font-size:3.5rem;font-weight:300;color:rgba(201,146,42,0.1);line-height:1;}
+.v-rt{font-size:0.56rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--sf);}
+.v-rs{font-size:0.7rem;color:rgba(139,110,82,0.5);margin-top:2px;}
+.ll{font-size:0.55rem;letter-spacing:0.38em;text-transform:uppercase;color:rgba(201,146,42,0.38);margin-bottom:0.8rem;padding-bottom:0.4rem;border-bottom:1px solid var(--bd);}
+.sk-t{font-size:1.4rem;line-height:2.1;color:var(--cr);}
+.tr-t{font-style:italic;font-size:1rem;color:rgba(201,146,42,0.62);line-height:1.8;margin-top:0.6rem;}
+.hi-t{font-size:1.1rem;line-height:2;color:var(--cr);}
+.hm-t{font-size:0.88rem;color:var(--mt);line-height:1.85;margin-top:0.7rem;padding-left:1rem;border-left:2px solid rgba(201,146,42,0.2);}
+.en-t{font-size:1.3rem;font-weight:300;line-height:1.75;color:var(--cr);}
+.en2-t{font-size:0.88rem;color:var(--mt);line-height:1.85;margin-top:0.9rem;padding:1rem;background:rgba(201,146,42,0.04);border-left:2px solid rgba(201,146,42,0.2);}
+.triple{border:1px solid var(--bd);overflow:hidden;}
+.triple-h{padding:0.65rem 1.3rem;background:rgba(201,146,42,0.06);border-bottom:1px solid var(--bd);font-size:0.56rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--sf);}
+.triple-r{padding:1.4rem;border-bottom:1px solid var(--bd);}
+.triple-r:last-child{border-bottom:none;}
+.v-nav{display:flex;gap:0.7rem;margin-top:2rem;padding-top:1.5rem;border-top:1px solid var(--bd);}
+.nbtn{padding:0.55rem 1.2rem;border:1px solid rgba(201,146,42,0.25);background:transparent;color:var(--gold);cursor:pointer;font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;font-family:'Cormorant Garamond',serif;transition:background 0.2s;}
+.nbtn:hover{background:rgba(201,146,42,0.1);}
+.nbtn.nx{background:rgba(201,146,42,0.1);color:var(--goldL);margin-left:auto;}
+.nbtn.nx:hover{background:rgba(201,146,42,0.2);}
+@media(max-width:768px){.rdr-body{flex-direction:column;}.sidebar{width:100%;height:220px;border-right:none;border-bottom:1px solid var(--bd);}.main{padding:1.5rem;}nav{padding:0.8rem 1.2rem;}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="scrollTo(0,0)">Shastra<small>Complete Ancient Indian Texts</small></div>
+  <span style="font-size:0.6rem;color:rgba(201,146,42,0.35);letter-spacing:0.1em;" id="nc"></span>
+</nav>
+
+<section class="hero">
+  <div class="hero-glow"></div><div class="hero-ring"></div>
+  <div class="deva" style="font-size:3.5rem;color:rgba(201,146,42,0.11);margin-bottom:0.5rem;">ॐ</div>
+  <div class="deva" style="font-size:0.9rem;color:var(--gold);letter-spacing:0.08em;margin-bottom:1.3rem;">॥ सत्यमेव जयते ॥</div>
+  <h1 class="hero-title">Ancient<em>Wisdom</em></h1>
+  <p style="font-size:1rem;color:var(--mt);max-width:460px;line-height:1.9;margin-bottom:2rem;">Every verse. Every shloka. Every sutra — Sanskrit, Hindi & English.</p>
+  <div style="display:inline-flex;align-items:center;gap:0.5rem;font-size:0.62rem;letter-spacing:0.3em;text-transform:uppercase;color:rgba(232,184,75,0.55);margin-bottom:1.5rem;">
+    <span style="width:6px;height:6px;border-radius:50%;background:var(--sf);display:inline-block;"></span>
+    AI-Powered · Complete Texts · All Verses
+  </div><br>
+  <a href="#library" style="display:inline-block;padding:0.88rem 2.2rem;border:1px solid rgba(201,146,42,0.4);color:var(--goldL);font-size:0.75rem;letter-spacing:0.3em;text-transform:uppercase;text-decoration:none;margin-top:0.5rem;">Enter the Library →</a>
+</section>
+
+<section class="quote">
+  <div style="font-size:5rem;color:rgba(201,146,42,0.07);line-height:0.6;margin-bottom:1.2rem;">"</div>
+  <p class="quote-text">From the unreal lead me to the real. From darkness lead me to light. From death lead me to immortality.</p>
+  <p class="quote-src">Brihadaranyaka Upanishad · 1.3.28</p>
+</section>
+
+<section class="library" id="library">
+  <p style="font-size:0.62rem;letter-spacing:0.42em;text-transform:uppercase;color:var(--sf);margin-bottom:0.4rem;">Sacred Texts</p>
+  <h2 style="font-size:clamp(1.8rem,4vw,3rem);font-weight:300;margin-bottom:1.5rem;">The Complete <em style="font-style:italic;color:var(--goldL);">Library</em></h2>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<footer>
+  <span style="font-size:1.2rem;color:var(--goldL);">Shastra</span>
+  <span class="deva" style="font-size:1.2rem;color:rgba(201,146,42,0.2);">ॐ</span>
+  <span>All texts in public domain · Powered by Claude AI</span>
+</footer>
+
+<div class="reader" id="reader">
+  <div class="rdr-top">
+    <button class="back-btn" onclick="closeReader()">← Library</button>
+    <div style="text-align:center;flex:1;">
+      <div style="font-size:1.2rem;font-weight:600;color:var(--cr);" id="rN"></div>
+      <span class="deva" style="font-size:0.72rem;color:var(--gold);" id="rD"></span>
+    </div>
+    <span style="font-size:0.6rem;color:rgba(201,146,42,0.32);white-space:nowrap;" id="rT"></span>
+  </div>
+  <div class="lang-bar">
+    <button class="lb on" onclick="setLang('all',this)">All Three</button>
+    <button class="lb" onclick="setLang('sk',this)">Sanskrit</button>
+    <button class="lb" onclick="setLang('hi',this)">Hindi</button>
+    <button class="lb" onclick="setLang('en',this)">English</button>
+  </div>
+  <div class="rdr-body">
+    <div class="sidebar" id="sidebar"></div>
+    <div class="main" id="main"></div>
+  </div>
+</div>
+
+<script>
+const TEXTS=[
+  {id:"rig",tag:"Veda",name:"Rigveda",dev:"ऋग्वेद",period:"c. 1500–1200 BCE",total:"10,552 verses",desc:"The oldest of the four Vedas. 1,028 hymns across ten mandalas — Gayatri Mantra, Nasadiya Sukta, Purusha Sukta.",ch:[{id:"m1",l:"Mandala 1",v:191},{id:"m2",l:"Mandala 2",v:43},{id:"m3",l:"Mandala 3",v:62},{id:"m4",l:"Mandala 4",v:58},{id:"m5",l:"Mandala 5",v:87},{id:"m6",l:"Mandala 6",v:75},{id:"m7",l:"Mandala 7",v:104},{id:"m8",l:"Mandala 8",v:103},{id:"m9",l:"Mandala 9",v:114},{id:"m10",l:"Mandala 10",v:191}]},
+  {id:"sama",tag:"Veda",name:"Samaveda",dev:"सामवेद",period:"c. 1200–1000 BCE",total:"1,875 verses",desc:"The Veda of melodies. Hymns set to musical notation for the Soma ritual. Foundation of Indian classical music.",ch:[{id:"p1",l:"Purvarchika",v:650},{id:"p2",l:"Uttararchika",v:1225}]},
+  {id:"yaju",tag:"Veda",name:"Yajurveda",dev:"यजुर्वेद",period:"c. 1100–800 BCE",total:"~1,875 verses",desc:"The Veda of ritual formulas. Contains the Shatarudriya and Shiva Sankalpa Sukta.",ch:[{id:"k1",l:"Kandas 1–10",v:468},{id:"k2",l:"Kandas 11–20",v:468},{id:"k3",l:"Kandas 21–40",v:472}]},
+  {id:"ath",tag:"Veda",name:"Atharvaveda",dev:"अथर्ववेद",period:"c. 1200–1000 BCE",total:"~5,977 verses",desc:"Healing, love, prosperity and cosmic philosophy. Includes the Prithvi Sukta — oldest known environmental prayer.",ch:[{id:"b1",l:"Books 1–5",v:1200},{id:"b2",l:"Books 6–10",v:1200},{id:"b3",l:"Books 11–15",v:1200},{id:"b4",l:"Books 16–20",v:1377}]},
+  {id:"isha",tag:"Upanishad",name:"Isha Upanishad",dev:"ईशोपनिषद्",period:"c. 600 BCE",total:"18 verses",desc:"18 verses of extraordinary depth. Gandhi's favourite Upanishad. Teaches unity of God, self and world.",ch:[{id:"all",l:"All 18 Verses",v:18}]},
+  {id:"kena",tag:"Upanishad",name:"Kena Upanishad",dev:"केनोपनिषद्",period:"c. 700 BCE",total:"34 verses",desc:"'By whom?' — Brahman as the source behind all thought, speech, sight and hearing.",ch:[{id:"k1",l:"Khanda 1",v:8},{id:"k2",l:"Khanda 2",v:5},{id:"k3",l:"Khanda 3",v:12},{id:"k4",l:"Khanda 4",v:9}]},
+  {id:"kath",tag:"Upanishad",name:"Katha Upanishad",dev:"कठोपनिषद्",period:"c. 600 BCE",total:"119 verses",desc:"Nachiketa and Yama (Death) on immortality. The famous chariot metaphor for self and senses.",ch:[{id:"v1",l:"Adhyaya 1, Valli 1",v:29},{id:"v2",l:"Adhyaya 1, Valli 2",v:25},{id:"v3",l:"Adhyaya 1, Valli 3",v:17},{id:"v4",l:"Adhyaya 2, Valli 1",v:15},{id:"v5",l:"Adhyaya 2, Valli 2",v:15},{id:"v6",l:"Adhyaya 2, Valli 3",v:18}]},
+  {id:"chand",tag:"Upanishad",name:"Chandogya Upanishad",dev:"छान्दोग्य उपनिषद्",period:"c. 800–600 BCE",total:"~7,357 verses",desc:"'Tat Tvam Asi' and the salt-water parable. Uddalaka Aruni teaches his son Svetaketu about Brahman.",ch:[{id:"p1",l:"Prapathaka 1",v:13},{id:"p2",l:"Prapathaka 2",v:24},{id:"p3",l:"Prapathaka 3",v:19},{id:"p4",l:"Prapathaka 4",v:17},{id:"p5",l:"Prapathaka 5",v:24},{id:"p6",l:"Prapathaka 6",v:16},{id:"p7",l:"Prapathaka 7",v:26},{id:"p8",l:"Prapathaka 8",v:15}]},
+  {id:"bri",tag:"Upanishad",name:"Brihadaranyaka Upanishad",dev:"बृहदारण्यक उपनिषद्",period:"c. 900–600 BCE",total:"~7,000 verses",desc:"The longest Upanishad. 'Aham Brahmasmi', 'Asato Ma Sad Gamaya', Yajnavalkya and philosopher Gargi.",ch:[{id:"a1",l:"Adhyaya 1",v:6},{id:"a2",l:"Adhyaya 2",v:6},{id:"a3",l:"Adhyaya 3",v:9},{id:"a4",l:"Adhyaya 4",v:6},{id:"a5",l:"Adhyaya 5",v:15},{id:"a6",l:"Adhyaya 6",v:5}]},
+  {id:"mun",tag:"Upanishad",name:"Mundaka Upanishad",dev:"मुण्डक उपनिषद्",period:"c. 500 BCE",total:"64 verses",desc:"Higher vs lower knowledge. Two birds — one eating fruits (self), one watching silently (Atman).",ch:[{id:"m1",l:"Mundaka 1",v:22},{id:"m2",l:"Mundaka 2",v:21},{id:"m3",l:"Mundaka 3",v:21}]},
+  {id:"mand",tag:"Upanishad",name:"Mandukya Upanishad",dev:"माण्डूक्य उपनिषद्",period:"c. 200 BCE",total:"12 verses",desc:"Just 12 verses — the most profound Upanishad. Four states of consciousness: waking, dreaming, deep sleep, turiya.",ch:[{id:"all",l:"All 12 Verses",v:12}]},
+  {id:"gita",tag:"Epic",name:"Bhagavad Gita",dev:"भगवद्गीता",period:"c. 200 BCE–200 CE",total:"700 verses",desc:"700 verses — Arjuna and Krishna on the Kurukshetra battlefield. Karma yoga, jnana yoga, bhakti yoga.",ch:[{id:"c1",l:"Ch 1 · Arjuna's Grief",v:47},{id:"c2",l:"Ch 2 · Sankhya Yoga",v:72},{id:"c3",l:"Ch 3 · Karma Yoga",v:43},{id:"c4",l:"Ch 4 · Jnana Yoga",v:42},{id:"c5",l:"Ch 5 · Karma Sanyasa",v:29},{id:"c6",l:"Ch 6 · Dhyana Yoga",v:47},{id:"c7",l:"Ch 7 · Jnana Vijnana",v:30},{id:"c8",l:"Ch 8 · Akshara Brahma",v:28},{id:"c9",l:"Ch 9 · Raja Vidya",v:34},{id:"c10",l:"Ch 10 · Vibhuti Yoga",v:42},{id:"c11",l:"Ch 11 · Vishwaroopa",v:55},{id:"c12",l:"Ch 12 · Bhakti Yoga",v:20},{id:"c13",l:"Ch 13 · Kshetra Yoga",v:34},{id:"c14",l:"Ch 14 · Guna Yoga",v:27},{id:"c15",l:"Ch 15 · Purushottama",v:20},{id:"c16",l:"Ch 16 · Daiva-Asura",v:24},{id:"c17",l:"Ch 17 · Shraddha Yoga",v:28},{id:"c18",l:"Ch 18 · Moksha Yoga",v:78}]},
+  {id:"ram",tag:"Epic",name:"Ramayana",dev:"रामायण",period:"c. 500–100 BCE",total:"~24,000 verses",desc:"By Valmiki. Seven Kandas — Rama's exile, Sita's abduction by Ravana, and his triumphant return.",ch:[{id:"k1",l:"Bala Kanda",v:2000},{id:"k2",l:"Ayodhya Kanda",v:4000},{id:"k3",l:"Aranya Kanda",v:3000},{id:"k4",l:"Kishkindha Kanda",v:2500},{id:"k5",l:"Sundara Kanda",v:2900},{id:"k6",l:"Yuddha Kanda",v:5700},{id:"k7",l:"Uttara Kanda",v:3200}]},
+  {id:"maha",tag:"Epic",name:"Mahabharata",dev:"महाभारत",period:"c. 400 BCE–400 CE",total:"~100,000 verses",desc:"The longest epic in world literature. 18 Parvas — the Kurukshetra War between Pandavas and Kauravas.",ch:[{id:"p1",l:"Adi Parva",v:8884},{id:"p2",l:"Sabha Parva",v:2511},{id:"p3",l:"Vana Parva",v:11664},{id:"p4",l:"Virata Parva",v:2050},{id:"p5",l:"Udyoga Parva",v:6698},{id:"p6",l:"Bhishma Parva",v:5884},{id:"p7",l:"Drona Parva",v:8909},{id:"p8",l:"Karna Parva",v:4964},{id:"p9",l:"Shalya Parva",v:3220},{id:"p12",l:"Shanti Parva",v:14525}]},
+  {id:"yoga",tag:"Sutra",name:"Yoga Sutras of Patanjali",dev:"योगसूत्र",period:"c. 400 CE",total:"196 sutras",desc:"196 aphorisms defining the eight-limbed path: yama, niyama, asana, pranayama, pratyahara, dharana, dhyana, samadhi.",ch:[{id:"s1",l:"Samadhi Pada",v:51},{id:"s2",l:"Sadhana Pada",v:55},{id:"s3",l:"Vibhuti Pada",v:56},{id:"s4",l:"Kaivalya Pada",v:34}]},
+  {id:"nara",tag:"Sutra",name:"Narada Bhakti Sutras",dev:"नारद भक्तिसूत्र",period:"c. 700–900 CE",total:"84 sutras",desc:"84 sutras by Narada defining the nature and path of devotion. Foundation of all Vaishnava traditions.",ch:[{id:"a1",l:"Sutras 1–21",v:21},{id:"a2",l:"Sutras 22–42",v:21},{id:"a3",l:"Sutras 43–63",v:21},{id:"a4",l:"Sutras 64–84",v:21}]},
+  {id:"bha",tag:"Purana",name:"Bhagavata Purana",dev:"भागवत पुराण",period:"c. 500–1000 CE",total:"~18,000 verses",desc:"12 Skandhas told by Shuka to King Parikshit. The 10th Skandha on Krishna's divine play is among the most beloved texts ever written.",ch:[{id:"sk1",l:"Skandha 1",v:211},{id:"sk2",l:"Skandha 2",v:123},{id:"sk3",l:"Skandha 3",v:422},{id:"sk4",l:"Skandha 4",v:487},{id:"sk5",l:"Skandha 5",v:258},{id:"sk6",l:"Skandha 6",v:360},{id:"sk7",l:"Skandha 7",v:312},{id:"sk8",l:"Skandha 8",v:327},{id:"sk9",l:"Skandha 9",v:323},{id:"sk10",l:"Skandha 10 — Krishna Lila",v:3943},{id:"sk11",l:"Skandha 11",v:464},{id:"sk12",l:"Skandha 12",v:321}]},
+  {id:"vis",tag:"Purana",name:"Vishnu Purana",dev:"विष्णु पुराण",period:"c. 400 CE",total:"~7,000 verses",desc:"Encyclopedic Purana covering cosmology and royal dynasties. Stories of Prahlada, Dhruva, and Vishnu's cosmic form.",ch:[{id:"a1",l:"Amsha 1",v:1200},{id:"a2",l:"Amsha 2",v:800},{id:"a3",l:"Amsha 3",v:900},{id:"a4",l:"Amsha 4",v:1500},{id:"a5",l:"Amsha 5 — Krishna",v:1800},{id:"a6",l:"Amsha 6",v:800}]},
+  {id:"shi",tag:"Purana",name:"Shiva Purana",dev:"शिव पुराण",period:"c. 600–900 CE",total:"~24,000 verses",desc:"The most authoritative Shaiva scripture. Seven Samhitas — Shiva's nature, marriage to Parvati, and Shaivite philosophy.",ch:[{id:"v1",l:"Vidyeshvara Samhita",v:2000},{id:"v2",l:"Rudra Samhita",v:5000},{id:"v3",l:"Shataraudra Samhita",v:3000},{id:"v4",l:"Kotirudra Samhita",v:4000},{id:"v5",l:"Uma Samhita",v:3000},{id:"v7",l:"Vayaviya Samhita",v:5000}]},
+  {id:"meg",tag:"Kavya",name:"Meghaduta",dev:"मेघदूत",period:"c. 4th–5th CE",total:"115 verses",desc:"Kalidasa's lyrical masterpiece. A Yaksha asks a monsoon cloud to carry his love message across the subcontinent.",ch:[{id:"p1",l:"Purva-Megha",v:66},{id:"p2",l:"Uttara-Megha",v:49}]},
+  {id:"kum",tag:"Kavya",name:"Kumarasambhava",dev:"कुमारसम्भव",period:"c. 4th–5th CE",total:"~1,000+ verses",desc:"Parvati's penance to win Shiva, the burning of Kama, and their divine union. Kalidasa at his finest.",ch:[{id:"s1",l:"Sarga 1",v:59},{id:"s2",l:"Sarga 2",v:61},{id:"s3",l:"Sarga 3",v:79},{id:"s4",l:"Sarga 4",v:45},{id:"s5",l:"Sarga 5",v:86},{id:"s6",l:"Sarga 6",v:95},{id:"s7",l:"Sarga 7",v:95}]},
+];
+
+const TC={Veda:"#E8721A",Upanishad:"#C9922A",Epic:"#8B1A1A",Sutra:"#2E6B4F",Purana:"#4A3580",Kavya:"#1A5E6B"};
+const TAGS=["All","Veda","Upanishad","Epic","Sutra","Purana","Kavya"];
+let cur=null,ci=0,vn=1,lang="all",oc={0:true},cache={},busy=false;
+
+document.getElementById("nc").textContent=TEXTS.length+" texts · 170,000+ verses";
+document.getElementById("filters").innerHTML=TAGS.map((t,i)=>`<button class="fb${i===0?" on":""}" onclick="filt('${t}',this)">${t}</button>`).join("");
+renderGrid(TEXTS);
+
+function filt(tag,btn){
+  document.querySelectorAll(".fb").forEach(b=>b.classList.remove("on"));btn.classList.add("on");
+  renderGrid(tag==="All"?TEXTS:TEXTS.filter(t=>t.tag===tag));
+}
+function renderGrid(list){
+  document.getElementById("grid").innerHTML=list.map(t=>{
+    const c=TC[t.tag]||"#E8721A";
+    return`<div class="card" onclick="openReader('${t.id}')" onmouseenter="this.style.borderLeftColor='${c}'" onmouseleave="this.style.borderLeftColor='transparent'">
+      <div class="c-total">${t.total.split(" ")[0]}</div>
+      <div class="c-tag" style="color:${c}">${t.tag}</div>
+      <div class="c-name">${t.name}</div>
+      <div class="deva c-dev">${t.dev}</div>
+      <p class="c-desc">${t.desc}</p>
+      <div class="c-meta"><strong>Period</strong> ${t.period} &nbsp;·&nbsp; <strong>${t.total}</strong></div>
+      <div class="c-btn">Read All Verses →</div>
+    </div>`;
+  }).join("");
+}
+
+function openReader(id){
+  cur=TEXTS.find(t=>t.id===id);if(!cur)return;
+  ci=0;vn=1;lang="all";oc={0:true};
+  document.getElementById("rN").textContent=cur.name;
+  document.getElementById("rD").textContent=cur.dev;
+  document.getElementById("rT").textContent=cur.total;
+  document.querySelectorAll(".lb").forEach((b,i)=>b.classList.toggle("on",i===0));
+  buildSidebar();renderOverview();
+  document.getElementById("reader").classList.add("open");
+  document.body.style.overflow="hidden";
+  setTimeout(()=>loadVerse(0,1),80);
+}
+function closeReader(){document.getElementById("reader").classList.remove("open");document.body.style.overflow="";}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeReader();});
+function setLang(l,btn){
+  lang=l;document.querySelectorAll(".lb").forEach(b=>b.classList.remove("on"));btn.classList.add("on");
+  const k=`${cur.id}::${cur.ch[ci].id}::${vn}`;if(cache[k])renderVerseData(cache[k]);
+}
+function buildSidebar(){
+  let h=`<div style="padding:0.85rem 1.3rem;border-bottom:1px solid rgba(201,146,42,0.07)"><div style="font-size:0.55rem;letter-spacing:0.35em;text-transform:uppercase;color:var(--sf)">${cur.tag}</div><div style="font-size:0.74rem;color:var(--mt);margin-top:2px">${cur.total}</div></div>
+  <div class="jump-wrap"><label style="font-size:0.54rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--mt);display:block">Jump to verse</label>
+  <div class="jump-row"><input class="jump-in" type="number" min="1" placeholder="e.g. 47" id="ji" onkeydown="if(event.key==='Enter')doJump()"><button class="jump-go" onclick="doJump()">Go</button></div></div>`;
+  cur.ch.forEach((ch,i)=>{
+    h+=`<div class="ch-head" onclick="toggleCh(${i})"><span>${ch.l}</span><span style="color:rgba(201,146,42,0.35);font-size:0.58rem">${ch.v} <span id="ar-${i}">${oc[i]?"▲":"▼"}</span></span></div>`;
+    h+=`<div id="ch-${i}" style="display:${oc[i]?"block":"none"}">`;
+    for(let v=1;v<=Math.min(ch.v,50);v++)h+=`<div class="vi${(i===0&&v===1)?" on":""}" id="vi-${i}-${v}" onclick="loadVerse(${i},${v})"><span class="vn2">${v}</span><span class="vl">${ch.l} · v${v}</span></div>`;
+    if(ch.v>50)h+=`<div style="padding:0.5rem 1.3rem;font-size:0.62rem;color:rgba(139,110,82,0.4)">Use Jump for v51–${ch.v}</div>`;
+    h+=`</div>`;
+  });
+  document.getElementById("sidebar").innerHTML=h;
+}
+function toggleCh(i){oc[i]=!oc[i];document.getElementById("ch-"+i).style.display=oc[i]?"block":"none";document.getElementById("ar-"+i).textContent=oc[i]?"▲":"▼";}
+function doJump(){
+  const v=parseInt(document.getElementById("ji").value);if(!v||!cur)return;
+  let c=0;for(let i=0;i<cur.ch.length;i++){if(v<=c+cur.ch[i].v){oc[i]=true;document.getElementById("ch-"+i).style.display="block";if(document.getElementById("ar-"+i))document.getElementById("ar-"+i).textContent="▲";loadVerse(i,v-c);return;}c+=cur.ch[i].v;}
+}
+function renderOverview(){
+  document.getElementById("main").innerHTML=`
+    <div class="overview">
+      <div style="font-size:1.8rem;font-weight:300;margin-bottom:0.2rem">${cur.name}</div>
+      <span class="deva" style="font-size:0.9rem;color:var(--gold);display:block;margin-bottom:0.8rem">${cur.dev}</span>
+      <p style="font-size:0.88rem;color:var(--mt);line-height:1.9">${cur.desc}</p>
+      <div class="ov-facts">${[["Period",cur.period],["Total",cur.total],["Category",cur.tag],["Chapters",cur.ch.length]].map(([k,v])=>`<div><span class="fl">${k}</span><span class="fv">${v}</span></div>`).join("")}</div>
+    </div>
+    <div id="va"><div style="text-align:center;padding:4rem 1rem;font-size:1.1rem;font-style:italic;color:var(--mt)">← Select a verse from the sidebar</div></div>`;
+}
+function loadVerse(chI,v){
+  ci=chI;vn=v;
+  document.querySelectorAll(".vi").forEach(e=>e.classList.remove("on"));
+  const el=document.getElementById(`vi-${chI}-${v}`);if(el){el.classList.add("on");el.scrollIntoView({block:"nearest",behavior:"smooth"});}
+  const k=`${cur.id}::${cur.ch[chI].id}::${v}`;
+  if(cache[k]){renderVerseData(cache[k]);return;}
+  document.getElementById("va").innerHTML=`<div class="v-loading"><div class="spinner"></div><p>Loading verse ${v}…</p><small class="deva">श्लोक लोड हो रहा है…</small></div>`;
+  doFetch(chI,v);
+}
+
+async function doFetch(chI,v){
+  if(busy)return;busy=true;
+  const ch=cur.ch[chI];
+  const prompt=`Verse ${v} from ${ch.l} of ${cur.name} (${cur.dev}). JSON only, no markdown:\n{"ref":"ref","sk":"Sanskrit Devanagari\\nbreaks","tr":"IAST\\nbreaks","hi":"Hindi Devanagari\\nbreaks","hm":"Hindi meaning 2 sentences","en":"English\\nbreaks","en2":"Commentary 2 sentences"}`;
+  try{
+    const res=await fetch("/api/chat",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({messages:[{role:"user",content:prompt}]})
+    });
+    const txt=await res.text();
+    if(!txt||!txt.trim())throw new Error("Empty server response — please retry.");
+    let env;
+    try{env=JSON.parse(txt);}catch(e){throw new Error("Server error: "+txt.slice(0,200));}
+    if(env.error)throw new Error(env.error);
+    const aiTxt=(env.content||[]).map(b=>b.text||"").join("").replace(/```json|```/g,"").trim();
+    if(!aiTxt)throw new Error("AI returned empty content. Please retry.");
+    let data;
+    try{data=JSON.parse(aiTxt);}catch(e){throw new Error("Parse error. Got: "+aiTxt.slice(0,200));}
+    cache[`${cur.id}::${ch.id}::${v}`]=data;
+    renderVerseData(data);
+  }catch(e){
+    document.getElementById("va").innerHTML=`<div class="v-error"><div class="v-error-t">Error</div><div class="v-error-m">${e.message}</div><button class="retry-btn" onclick="loadVerse(${chI},${v})">↺ Retry</button></div>`;
+  }
+  busy=false;
+}
+
+function ml(t){return(t||"").split("\n").map(l=>`<span>${l}</span>`).join("<br>");}
+function bSK(d){return`<div class="ll">Sanskrit · संस्कृत</div><div class="deva sk-t">${ml(d.sk)}</div><div class="tr-t">${ml(d.tr)}</div>`;}
+function bHI(d){return`<div class="ll">Hindi · हिन्दी</div><div class="deva hi-t">${ml(d.hi)}</div><div class="hm-t">${d.hm||""}</div>`;}
+function bEN(d){return`<div class="ll">English</div><div class="en-t">${ml(d.en)}</div><div class="en2-t">${d.en2||""}</div>`;}
+function renderVerseData(d){
+  const ch=cur.ch[ci];
+  let content="";
+  if(lang==="sk")content=bSK(d);
+  else if(lang==="hi")content=bHI(d);
+  else if(lang==="en")content=bEN(d);
+  else content=`<div class="triple"><div class="triple-h">${cur.name} · ${d.ref||""}</div><div class="triple-r">${bSK(d)}</div><div class="triple-r">${bHI(d)}</div><div class="triple-r">${bEN(d)}</div></div>`;
+  document.getElementById("va").innerHTML=`
+    <div class="vb">
+      <div class="v-hd"><div class="v-nb">${String(vn).padStart(2,"0")}</div><div><div class="v-rt">${cur.name} · ${ch.l}</div><div class="v-rs">${d.ref||""}</div></div></div>
+      ${content}
+      <div class="v-nav">
+        ${vn>1?`<button class="nbtn" onclick="loadVerse(${ci},${vn-1})">← Prev</button>`:""}
+        ${vn<ch.v?`<button class="nbtn nx" onclick="loadVerse(${ci},${vn+1})">Next →</button>`:""}
+      </div>
+    </div>`;
+  document.getElementById("main").scrollTop=0;
+}
+</script>
+</body>
+</html>
